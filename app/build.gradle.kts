@@ -4,8 +4,11 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.ksp)
-    id("com.google.gms.google-services")
+    id("com.google.gms.google-services") apply false
 }
+
+val mobileUiTest = providers.gradleProperty("mobileUiTest").isPresent
+if (!mobileUiTest) apply(plugin = "com.google.gms.google-services")
 
 val localProperties = Properties().apply {
     val localPropertiesFile = rootProject.file("local.properties")
@@ -25,6 +28,8 @@ android {
 
     defaultConfig {
         applicationId = "si.um.feri.budzetko"
+        if (mobileUiTest) applicationIdSuffix = ".mobiletest"
+        manifestPlaceholders["allowLocalHttp"] = mobileUiTest.toString()
         minSdk = 28
         targetSdk = 36
         versionCode = 1
@@ -100,6 +105,7 @@ dependencies {
 
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
+    androidTestImplementation("androidx.test.uiautomator:uiautomator:2.3.0")
 
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)

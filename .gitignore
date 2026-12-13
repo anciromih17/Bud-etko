@@ -13,3 +13,9 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Local IDE metadata and Firebase emulator output
+/app/.idea/
+/firebase-debug.log
+/firestore-debug.log
+/mobile-ci-results.txt

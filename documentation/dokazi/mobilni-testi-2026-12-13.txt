@@ -1,0 +1,29 @@
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+Success
+
+si.um.feri.budzetko.MobileFunctionalTest:.
+
+Time: 3,974
+
+OK (1 test)
+
+si.um.feri.budzetko.MobileFunctionalTest:.
+
+Time: 5,133
+
+OK (1 test)
+
+si.um.feri.budzetko.MobileFunctionalTest:.
+
+Time: 4,327
+
+OK (1 test)
+
+si.um.feri.budzetko.MobileFunctionalTest:.
+
+Time: 1,546
+
+OK (1 test)

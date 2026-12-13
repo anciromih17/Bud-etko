@@ -59,6 +59,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
@@ -785,12 +786,12 @@ private fun AddExpenseFormCard(
             )
 
             errorMessage?.let {
-                Text(text = it, color = Danger, style = MaterialTheme.typography.bodySmall)
+                Text(text = it, modifier = Modifier.testTag("expense_message"), color = Danger, style = MaterialTheme.typography.bodySmall)
             }
 
             Button(
                 onClick = onSaveClick,
-                modifier = Modifier
+                modifier = Modifier.testTag("expense_save")
                     .fillMaxWidth()
                     .height(54.dp),
                 shape = RoundedCornerShape(18.dp),
@@ -810,7 +811,7 @@ private fun AddExpenseFormCard(
 
             OutlinedButton(
                 onClick = onScanReceiptClick,
-                modifier = Modifier
+                modifier = Modifier.testTag("receipt_scan")
                     .fillMaxWidth()
                     .height(52.dp),
                 shape = RoundedCornerShape(18.dp),
@@ -850,6 +851,7 @@ private fun CategoryTile(
         modifier = Modifier
             .fillMaxWidth()
             .height(82.dp)
+            .testTag("expense_category_${category.name}")
             .clickable(onClick = onClick),
         shape = RoundedCornerShape(14.dp),
         color = if (isSelected) categoryColor.copy(alpha = 0.58f) else SoftAccent

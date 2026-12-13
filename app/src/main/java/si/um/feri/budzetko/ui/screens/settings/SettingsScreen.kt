@@ -58,6 +58,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
@@ -818,6 +819,7 @@ private fun BudgetDialog(
                 shadowElevation = 12.dp
             ) {
                 LazyColumn(
+                    modifier = Modifier.testTag("budget_form"),
                     contentPadding = PaddingValues(start = 22.dp, top = 20.dp, end = 22.dp, bottom = 22.dp),
                     verticalArrangement = Arrangement.spacedBy(18.dp)
                 ) {
@@ -850,6 +852,7 @@ private fun BudgetDialog(
                     item {
                         Button(
                             onClick = onSuggestLimits,
+                            modifier = Modifier.testTag("budget_suggest"),
                             shape = RoundedCornerShape(16.dp),
                             colors = ButtonDefaults.buttonColors(containerColor = LimeAccent, contentColor = Color(0xFF050505))
                         ) {
@@ -892,7 +895,7 @@ private fun BudgetDialog(
                     item {
                         Button(
                             onClick = onSaveBudget,
-                            modifier = Modifier
+                            modifier = Modifier.testTag("budget_save")
                                 .fillMaxWidth()
                                 .height(56.dp),
                             shape = RoundedCornerShape(18.dp),
@@ -924,7 +927,7 @@ private fun BudgetDialogHeader(onDismiss: () -> Unit) {
         )
         IconButton(
             onClick = onDismiss,
-            modifier = Modifier
+            modifier = Modifier.testTag("budget_close")
                 .size(36.dp)
                 .border(BorderStroke(1.dp, SoftBorder), CircleShape)
         ) {
@@ -1018,6 +1021,7 @@ private fun BudgetLimitCard(
                     color = PrimaryAccent
                 )
                 IconButton(
+                    modifier = Modifier.testTag("edit_limit_${draft.category.name}"),
                     onClick = {
                         if (draft.isEditing) onConfirmLimit(draft.category.id) else onEditLimit(draft.category.id)
                     }
@@ -1031,13 +1035,14 @@ private fun BudgetLimitCard(
             }
             if (draft.isEditing) {
                 Slider(
+                    modifier = Modifier.testTag("limit_slider"),
                     value = draft.percent.toFloat(),
                     onValueChange = { onLimitChange(draft.category.id, it) },
                     valueRange = 0f..100f
                 )
                 Button(
                     onClick = { onConfirmLimit(draft.category.id) },
-                    modifier = Modifier.align(Alignment.End),
+                    modifier = Modifier.align(Alignment.End).testTag("budget_confirm"),
                     shape = RoundedCornerShape(14.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = PrimaryAccent, contentColor = Color.White)
                 ) {
