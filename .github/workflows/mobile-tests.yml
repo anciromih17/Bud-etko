@@ -48,9 +48,8 @@ jobs:
           profile: pixel_6
           avd-name: Budzetko_API_36
           emulator-port: 5580
-          script: |
-            set -o pipefail
-            firebase emulators:exec --only auth,firestore --project demo-budzetko --config firebase.mobile.json 'bash testing/run-mobile.sh' 2>&1 | tee mobile-ci-results.txt
+          script: >-
+            bash -o pipefail -c "firebase emulators:exec --only auth,firestore --project demo-budzetko --config firebase.mobile.json 'bash testing/run-mobile.sh' 2>&1 | tee mobile-ci-results.txt"
 
       - name: Save mobile test logs
         if: always()
